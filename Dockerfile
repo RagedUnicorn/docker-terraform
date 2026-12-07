@@ -4,7 +4,7 @@
 FROM alpine:3.25.0 AS build
 
 # renovate: datasource=github-releases depName=hashicorp/terraform
-ARG TERRAFORM_VERSION=1.17.2
+ARG TERRAFORM_VERSION=1.17.3
 # Provided automatically by buildx (linux/amd64 -> amd64, linux/arm64 -> arm64)
 ARG TARGETARCH
 
