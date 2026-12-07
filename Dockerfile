@@ -1,7 +1,7 @@
 ############################################
 # Download + verify stage
 ############################################
-FROM alpine:3.24.4 AS build
+FROM alpine:3.25.0 AS build
 
 # renovate: datasource=github-releases depName=hashicorp/terraform
 ARG TERRAFORM_VERSION=1.17.2
@@ -43,7 +43,7 @@ RUN set -eux; \
 ############################################
 # Runtime stage
 ############################################
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 ARG BUILD_DATE
 ARG VERSION
@@ -58,7 +58,7 @@ LABEL org.opencontainers.image.title="Terraform on Alpine Linux" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.base.name="docker.io/library/alpine:3.24.4"
+      org.opencontainers.image.base.name="docker.io/library/alpine:3.25.0"
 
 # Runtime dependencies:
 #   git            - Terraform shells out to git for git-sourced modules
